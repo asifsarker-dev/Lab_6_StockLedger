@@ -5,6 +5,7 @@ const swaggerSpec = require('./config/swagger');
 const createAuthRouter = require('./routes/authRoutes');
 const createProductRouter = require('./routes/productRoutes');
 const createBillingRouter = require('./routes/billingRoutes');
+const createNotificationRouter = require('./routes/notificationRoutes');
 
 function createApp(deps = {}) {
   const app = express();
@@ -32,6 +33,7 @@ function createApp(deps = {}) {
       invoiceRepo: deps.invoiceRepo
     })
   );
+  app.use('/api/notifications', createNotificationRouter(deps.notificationService));
 
   return app;
 }
