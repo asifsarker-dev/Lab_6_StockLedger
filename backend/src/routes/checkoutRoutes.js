@@ -1,13 +1,13 @@
 const express = require('express');
 const jwt = require('jsonwebtoken');
-const ProductRepository = require('../../repositories/ProductRepository');
-const InvoiceRepository = require('../../repositories/InvoiceRepository');
-const NotificationRepository = require('../../repositories/NotificationRepository');
-const InventoryService = require('../../services/InventoryService');
-const BillingService = require('../../services/BillingService');
-const NotificationService = require('../../services/NotificationService');
-const CheckoutFacade = require('../facades/CheckoutFacade');
-const { createAuthMiddleware } = require('../../middleware/authMiddleware');
+const ProductRepository = require('../repositories/ProductRepository');
+const InvoiceRepository = require('../repositories/InvoiceRepository');
+const NotificationRepository = require('../repositories/NotificationRepository');
+const InventoryService = require('../services/InventoryService');
+const BillingService = require('../services/BillingService');
+const NotificationService = require('../services/NotificationService');
+const CheckoutFacade = require('../patterns/facades/CheckoutFacade');
+const { createAuthMiddleware } = require('../middleware/authMiddleware');
 
 function createCheckoutRouter(customFacade) {
   const router = express.Router();
