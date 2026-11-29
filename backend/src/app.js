@@ -4,6 +4,7 @@ const swaggerUi = require('swagger-ui-express');
 const swaggerSpec = require('./config/swagger');
 const createAuthRouter = require('./routes/authRoutes');
 const createProductRouter = require('./routes/productRoutes');
+const createBillingRouter = require('./routes/billingRoutes');
 
 function createApp(deps = {}) {
   const app = express();
@@ -22,6 +23,13 @@ function createApp(deps = {}) {
     createProductRouter({
       productService: deps.productService,
       inventoryService: deps.inventoryService
+    })
+  );
+  app.use(
+    '/api/billing',
+    createBillingRouter({
+      billingService: deps.billingService,
+      invoiceRepo: deps.invoiceRepo
     })
   );
 
