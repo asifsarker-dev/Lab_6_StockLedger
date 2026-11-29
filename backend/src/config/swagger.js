@@ -66,6 +66,18 @@ const options = {
           properties: {
             message: { type: 'string' }
           }
+        },
+        ProductRequest: {
+          type: 'object',
+          required: ['sku', 'name', 'category', 'unitPrice'],
+          properties: {
+            sku: { type: 'string', example: 'SKU-101' },
+            name: { type: 'string', example: 'Wireless Barcode Scanner' },
+            category: { type: 'string', example: 'Hardware' },
+            unitPrice: { type: 'number', example: 3200 },
+            stock: { type: 'number', example: 20 },
+            reorderLevel: { type: 'number', example: 5 }
+          }
         }
       }
     }
