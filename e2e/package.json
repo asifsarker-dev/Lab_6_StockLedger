@@ -1,0 +1,11 @@
+{
+  "name": "stockledger-e2e",
+  "version": "1.0.0",
+  "description": "Selenium WebDriver E2E tests for StockLedger",
+  "scripts": {
+    "test:e2e": "node checkout.selenium.test.js"
+  },
+  "devDependencies": {
+    "selenium-webdriver": "^4.25.0"
+  }
+}
