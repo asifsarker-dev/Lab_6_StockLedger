@@ -31,7 +31,7 @@ describe('Billing Engine: Strategy & Factory Pattern TDD Tests', () => {
 
       const smallResult = strategy.calculate([{ name: 'Scanner', unitPrice: 1000, quantity: 9 }]);
       expect(smallResult.discount).toBe(0);
-      expect(smallResult.total).toBe(1050);
+      expect(smallResult.total).toBe(9450);
     });
 
     test('SeasonalPromoStrategy applies 15% discount and 5% VAT', () => {

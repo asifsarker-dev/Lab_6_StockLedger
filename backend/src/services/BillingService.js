@@ -1,28 +1,48 @@
-// Initial draft: uses hardcoded if/else logic (to be refactored to Strategy + Factory in PR review)
+const RegularPricingStrategy = require('../patterns/strategies/RegularPricingStrategy');
+const WholesaleBulkStrategy = require('../patterns/strategies/WholesaleBulkStrategy');
+const SeasonalPromoStrategy = require('../patterns/strategies/SeasonalPromoStrategy');
+const TaxExemptStrategy = require('../patterns/strategies/TaxExemptStrategy');
+const PaymentProcessorFactory = require('../patterns/factories/PaymentProcessorFactory');
+const { BillingValidationError } = require('../patterns/strategies/DiscountPricingStrategy');
+
+const STRATEGY_MAP = {
+  regular: RegularPricingStrategy,
+  wholesale: WholesaleBulkStrategy,
+  promo: SeasonalPromoStrategy,
+  exempt: TaxExemptStrategy
+};
+
 class BillingService {
-  calculateAndCharge(items, pricingType, paymentMethod) {
-    let subtotal = 0;
-    for (const item of items) {
-      subtotal += item.unitPrice * item.quantity;
-    }
+  constructor({ paymentFactory = PaymentProcessorFactory } = {}) {
+    this.paymentFactory = paymentFactory;
+  }
 
-    let discount = 0;
-    if (pricingType === 'wholesale') {
-      discount = subtotal * 0.1;
-    } else if (pricingType === 'promo') {
-      discount = subtotal * 0.15;
+  resolveStrategy(pricingType = 'regular') {
+    const key = (pricingType || 'regular').toLowerCase().trim();
+    const StrategyClass = STRATEGY_MAP[key];
+    if (!StrategyClass) {
+      throw new BillingValidationError(`Unsupported pricing strategy: ${pricingType}`, 400);
     }
+    return new StrategyClass();
+  }
 
-    const tax = pricingType === 'exempt' ? 0 : (subtotal - discount) * 0.05;
-    const total = subtotal - discount + tax;
+  previewPricing(items, pricingType = 'regular') {
+    const strategy = this.resolveStrategy(pricingType);
+    return strategy.calculate(items);
+  }
+
+  async calculateAndCharge(items, pricingType = 'regular', paymentMethod = 'cash', paymentMeta = {}) {
+    const breakdown = this.previewPricing(items, pricingType);
+    const processor = this.paymentFactory.createProcessor(paymentMethod);
+    const payment = await processor.charge(breakdown.total, paymentMeta);
+
+    if (payment.status !== 'PAID') {
+      throw new BillingValidationError(`Payment failed: ${payment.reason || 'Declined'}`, 402);
+    }
 
     return {
-      subtotal,
-      discount,
-      tax,
-      total,
-      paymentStatus: 'PAID',
-      method: paymentMethod
+      ...breakdown,
+      payment
     };
   }
 }

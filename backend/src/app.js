@@ -3,6 +3,7 @@ const cors = require('cors');
 const swaggerUi = require('swagger-ui-express');
 const swaggerSpec = require('./config/swagger');
 const createAuthRouter = require('./routes/authRoutes');
+const createBillingRouter = require('./routes/billingRoutes');
 
 function createApp(deps = {}) {
   const app = express();
@@ -16,6 +17,13 @@ function createApp(deps = {}) {
 
   app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
   app.use('/api/auth', createAuthRouter(deps.authService));
+  app.use(
+    '/api/billing',
+    createBillingRouter({
+      billingService: deps.billingService,
+      invoiceRepo: deps.invoiceRepo
+    })
+  );
 
   return app;
 }
