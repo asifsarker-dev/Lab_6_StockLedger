@@ -1,6 +1,7 @@
 import os
 import docx
 from docx.shared import Inches, Pt, RGBColor
+from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml import parse_xml
 from docx.oxml.ns import nsdecls
@@ -120,6 +121,21 @@ def build_report():
         color=(71, 85, 105),
     )
 
+    def add_screenshot(filename, caption, width_in=6.2):
+        img_path = os.path.join(os.path.dirname(__file__), "screenshots", filename)
+        if not os.path.exists(img_path):
+            return
+        p_img = doc.add_paragraph()
+        p_img.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p_img.paragraph_format.space_before = Pt(4)
+        p_img.paragraph_format.space_after = Pt(2)
+        p_img.paragraph_format.keep_with_next = True
+        p_img.add_run().add_picture(img_path, width=Inches(width_in))
+        p_cap = doc.add_paragraph()
+        p_cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p_cap.paragraph_format.space_after = Pt(6)
+        fmt(p_cap.add_run(caption), size=9.5, italic=True, color=(71, 85, 105))
+
     # 1. Overview & Process Model
     h1("1. Project Overview, Requirements & Process Model")
     doc.add_paragraph(
@@ -131,6 +147,8 @@ def build_report():
     bullet("Process Model (Agile / Iterative Sprints)", "Developed across 6 short sprints (Sprint 0 to Sprint 5) so each module was designed, tested with TDD, and merged incrementally.")
     bullet("Rejected Alternative (Waterfall)", "Waterfall freezes requirements upfront and delays testing until the end, which makes iterative TDD and feature-branch reviews harder.")
     bullet("Requirements & Prototype", "12 Functional Requirements (FR-1 to FR-12), 6 Non-Functional Requirements, 5 User Stories, and an interactive 4-screen HTML wireframe prototype (docs/wireframes/prototype.html).")
+    add_screenshot("prototype html pos screen.png", "Figure 1: Interactive Sprint 0 UI Wireframe Prototype (POS Billing Screen)")
+    add_screenshot("5173 envoice paid.png", "Figure 2: Live MERN Application — POS Checkout & Invoice Paid Receipt (Persisted in MongoDB)")
 
     # 2. Design Patterns
     h1("2. Design Patterns & UML Architecture")
@@ -151,11 +169,17 @@ def build_report():
     bullet("Mocks Used", "Mocked MongoDB repositories (jest.fn()), Nodemailer sendMail(), and PaymentProcessorFactory responses (including 402 payment failure).")
     bullet("Coverage Summary", "11/11 Jest test suites passed (43/43 tests). Overall coverage: 82.44% statements (CheckoutFacade 100%, Strategies 97.61%, BillingService 95.45%, NotificationService 95.23%, AuthService 93.93%).")
     bullet("Selenium E2E & CI", "Automated Chrome E2E flow in e2e/checkout.selenium.test.js (login -> add SKU -> POS checkout -> verify receipt). GitHub Actions (.github/workflows/ci.yml) runs ESLint, Jest coverage, and Vite React build on every push.")
+    add_screenshot("run test coverage 1.png", "Figure 3: Jest TDD Unit & Integration Test Execution (11/11 Suites, 43/43 Passed)")
+    add_screenshot("run test coverage 2.png", "Figure 4: Jest Coverage Summary Table (82.44% Overall Statements)")
+    add_screenshot("solenium e2e test.png", "Figure 5: Selenium WebDriver Automated Chrome E2E Checkout Test Passing")
+    add_screenshot("github workflow.png", "Figure 6: GitHub Actions CI Pipeline Passing (Backend Lint/Jest + Frontend Vite Build)")
 
     # 4. Configuration Management
     h1("4. Configuration Management (Git & GitHub)")
     bullet("Branching & PRs", "Used feature/* and docs/* branches with plain-English commits. Includes merged PRs (#1-#3), an initial naive billing draft reviewed before Strategy/Factory refactoring, and a real merge conflict.")
     bullet("Merge Conflict Resolution", "Merging feature/billing-engine into main conflicted in backend/src/app.js where both branches registered routes. Resolved manually by keeping both /api/products and /api/billing routes, re-running all 34 tests, and logging details in docs/merge-conflict-notes.md.")
+    add_screenshot("pull requests.png", "Figure 7: GitHub Pull Requests History")
+    add_screenshot("marge conflict resolutions.png", "Figure 8: Git Branch Graph & Merge Conflict Resolution Commit in app.js")
 
     # 5. New Tool & Learning Log
     h1("5. New Self-Directed Tool: Swagger / OpenAPI 3.0")
@@ -163,6 +187,7 @@ def build_report():
         "Swagger/OpenAPI 3.0 (swagger-jsdoc + swagger-ui-express) was chosen for live API documentation at /api-docs with JWT Bearer support. "
         "Unlike manual Markdown docs or static Postman exports that drift when routes change, @openapi comments live directly above Express handlers."
     )
+    add_screenshot("auth api post req.png", "Figure 9: Interactive Swagger / OpenAPI 3.0 UI (/api-docs) Executing POST /api/auth/login")
     add_table(
         ["Date / Sprint", "Learning Activity", "Key Takeaway / Fix"],
         [
@@ -190,13 +215,12 @@ def build_report():
     fmt(p_wc.add_run(f"[Reflection Essay Word Count: {word_count} words]"), size=9.5, italic=True, color=(71, 85, 105))
 
     # 7. AI Tools Disclosure
-    h1("7. AI Tools Disclosure & Evidence Checklist")
+    h1("7. AI Tools Disclosure")
     doc.add_paragraph(
         "AI assistance (Antigravity coding assistant) was used to help structure sprint plans, draft boilerplate Express/React files, "
         "and format documentation. Every module, design pattern, Jest test, and Git workflow step was reviewed, executed, and verified "
         "by the student, who can explain all parts during the viva."
     )
-    bullet("Screenshots to Attach Before Submission", "1) Wireframe prototype.html, 2) GitHub PRs & Green Actions CI run, 3) Swagger UI (/api-docs), 4) Jest Coverage & Merge Conflict resolution.")
 
     out_path = os.path.join(os.path.dirname(__file__), "StockLedger_Lab6_Report.docx")
     doc.save(out_path)
