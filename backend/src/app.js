@@ -7,6 +7,7 @@ const createProductRouter = require('./routes/productRoutes');
 const createBillingRouter = require('./routes/billingRoutes');
 const createNotificationRouter = require('./routes/notificationRoutes');
 const createCheckoutRouter = require('./routes/checkoutRoutes');
+const createSupplierRouter = require('./routes/supplierRoutes');
 
 function createApp(deps = {}) {
   const app = express();
@@ -36,6 +37,7 @@ function createApp(deps = {}) {
   );
   app.use('/api/notifications', createNotificationRouter(deps.notificationService));
   app.use('/api/checkout', createCheckoutRouter(deps.checkoutFacade));
+  app.use('/api/suppliers', createSupplierRouter(deps.supplierService));
 
   return app;
 }
