@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StockLedger — UI Wireframe &amp; Prototype (Sprint 0)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #334155;
+      --primary-hover: #1E293B;
+      --on-primary: #FFFFFF;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --on-accent: #FFFFFF;
+      --bg: #F8FAFC;
+      --fg: #0F172A;
+      --card: #FFFFFF;
+      --muted: #F1F5F9;
+      --muted-fg: #475569;
+      --border: #CBD5E1;
+      --destructive: #DC2626;
+      --warning-bg: #FEF3C7;
+      --warning-fg: #92400E;
+      --success-bg: #D1FAE5;
+      --success-fg: #065F46;
+      --ring: #059669;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Fira Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    code, .mono { font-family: 'Fira Code', monospace; font-size: 0.875rem; }
+
+    header {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 3px solid var(--accent);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+    }
+    .badge-proto {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.5rem 0.9rem;
+      background: transparent;
+      color: #E2E8F0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+    .tab-btn:hover { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--on-accent);
+      border-color: var(--accent);
+    }
+    .tab-btn:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid var(--ring);
+      outline-offset: 2px;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+    }
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    .screen-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .screen-header h1 { margin: 0; font-size: 1.4rem; font-weight: 700; }
+    .subtitle { margin: 0.2rem 0 0; color: var(--muted-fg); font-size: 0.95rem; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-label { color: var(--muted-fg); font-size: 0.85rem; font-weight: 500; }
+    .kpi-value { font-size: 1.65rem; font-weight: 700; margin-top: 0.25rem; }
+
+    .form-group { margin-bottom: 1rem; }
+    label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.35rem; }
+    input, select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #FFFFFF;
+      color: var(--fg);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 180ms ease;
+    }
+    .btn-primary { background: var(--accent); color: var(--on-accent); }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-slate { background: var(--primary); color: var(--on-primary); }
+    .btn-slate:hover { background: var(--primary-hover); }
+    .btn-outline { background: #FFFFFF; color: var(--fg); border-color: var(--border); }
+    .btn-outline:hover { background: var(--muted); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td {
+      padding: 0.75rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    th { background: var(--muted); font-weight: 600; color: var(--primary); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .pill-ok { background: var(--success-bg); color: var(--success-fg); }
+    .pill-warn { background: var(--warning-bg); color: var(--warning-fg); }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.4rem 0;
+      font-size: 0.95rem;
+    }
+    .summary-total {
+      border-top: 2px solid var(--border);
+      margin-top: 0.5rem;
+      padding-top: 0.65rem;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+      </svg>
+      <span>StockLedger</span>
+      <span class="badge-proto">Sprint 0 Wireframe Mock-Up</span>
+    </div>
+
+    <nav class="tabs" aria-label="Prototype Screens">
+      <button class="tab-btn active" type="button" data-tab="login">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        1. Staff Login
+      </button>
+      <button class="tab-btn" type="button" data-tab="inventory">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
+        2. Inventory Catalog
+      </button>
+      <button class="tab-btn" type="button" data-tab="billing">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+        3. POS Billing
+      </button>
+      <button class="tab-btn" type="button" data-tab="alerts">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+        4. Invoices &amp; Alerts
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- SCREEN 1: LOGIN -->
+    <section id="login" class="screen active">
+      <div class="screen-header">
+        <div>
+          <h1>Staff Authentication (FR-1, FR-2)</h1>
+          <p class="subtitle">JWT-authenticated entry for Admin, Manager, and Cashier roles.</p>
+        </div>
+      </div>
+      <div class="card" style="max-width: 440px;">
+        <div class="form-group">
+          <label for="login-email">Work Email</label>
+          <input id="login-email" type="email" value="cashier@stockledger.local" />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" value="••••••••••" />
+        </div>
+        <div class="form-group">
+          <label for="login-role">Target Role (Demo Preview)</label>
+          <select id="login-role">
+            <option>Cashier (POS Checkout)</option>
+            <option>Manager (Inventory &amp; Suppliers)</option>
+            <option>Admin (Full Access)</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" style="width: 100%;" type="button" onclick="switchTab('inventory')">Sign In to Dashboard</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: INVENTORY -->
+    <section id="inventory" class="screen">
+      <div class="screen-header">
+        <div>
+          <h1>Inventory &amp; SKU Catalog (FR-3 to FR-6)</h1>
+          <p class="subtitle">Live stock monitoring with automatic low-stock reorder flags.</p>
+        </div>
+        <button class="btn btn-primary" type="button">+ Add Product SKU</button>
+      </div>
+
+      <div class="grid-3">
+        <div class="card"><div class="kpi-label">Total Active SKUs</div><div class="kpi-value">142</div></div>
+        <div class="card"><div class="kpi-label">Low-Stock Warnings</div><div class="kpi-value" style="color: #B45309;">4</div></div>
+        <div class="card"><div class="kpi-label">Today's Invoices</div><div class="kpi-value" style="color: var(--accent);">28</div></div>
+      </div>
+
+      <div class="card">
+        <div class="form-group" style="max-width: 360px;">
+          <label for="sku-search">Search SKU or Product Name</label>
+          <input id="sku-search" type="search" placeholder="e.g. SKU-104 or Barcode Scanner" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>SKU</th>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Unit Price (BDT)</th>
+                <th>Stock</th>
+                <th>Reorder Level</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">SKU-101</td>
+                <td>Wireless Barcode Scanner</td>
+                <td>Hardware</td>
+                <td>3,200</td>
+                <td>24</td>
+                <td>8</td>
+                <td><span class="pill pill-ok">In Stock</span></td>
+              </tr>
+              <tr>
+                <td class="mono">SKU-102</td>
+                <td>Thermal Receipt Paper (80mm)</td>
+                <td>Supplies</td>
+                <td>120</td>
+                <td>6</td>
+                <td>10</td>
+                <td><span class="pill pill-warn">Low Stock</span></td>
+              </tr>
+              <tr>
+                <td class="mono">SKU-103</td>
+                <td>USB-C POS Dock Hub</td>
+                <td>Hardware</td>
+                <td>1,850</td>
+                <td>15</td>
+                <td>5</td>
+                <td><span class="pill pill-ok">In Stock</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: POS BILLING -->
+    <section id="billing" class="screen">
+      <div class="screen-header">
+        <div>
+          <h1>POS Billing &amp; Checkout Facade (FR-7 to FR-9)</h1>
+          <p class="subtitle">Demonstrates Strategy (Pricing) + Factory (Payment) + Facade (Checkout).</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 style="margin-top: 0; font-size: 1.1rem;">Invoice Cart Items</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Item</th><th>Qty</th><th>Unit</th><th>Line Total</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Wireless Barcode Scanner</td><td>2</td><td>3,200</td><td>6,400</td></tr>
+                <tr><td>Thermal Receipt Paper</td><td>10</td><td>120</td><td>1,200</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top: 1rem;">
+            <div class="form-group">
+              <label for="pricing-strategy">Pricing Strategy (Behavioral Pattern)</label>
+              <select id="pricing-strategy">
+                <option value="wholesale">WholesaleBulkStrategy (10% off &ge; 10 units)</option>
+                <option value="regular">RegularPricingStrategy (Standard + 5% VAT)</option>
+                <option value="promo">SeasonalPromoStrategy (15% Promotional Off)</option>
+                <option value="exempt">TaxExemptStrategy (0% VAT)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="payment-method">Payment Method (Factory Pattern)</label>
+              <select id="payment-method">
+                <option value="bkash">bKash Mobile Wallet (BkashPaymentProcessor)</option>
+                <option value="card">Credit / Debit Card (CardPaymentProcessor)</option>
+                <option value="cash">Cash Counter (CashPaymentProcessor)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="margin-top: 0; font-size: 1.1rem;">Checkout Summary</h2>
+          <div class="summary-row"><span>Subtotal (12 units)</span><span class="mono">7,600.00 BDT</span></div>
+          <div class="summary-row"><span>Wholesale Discount (10%)</span><span class="mono" style="color: var(--accent);">-760.00 BDT</span></div>
+          <div class="summary-row"><span>VAT (5%)</span><span class="mono">342.00 BDT</span></div>
+          <div class="summary-row summary-total"><span>Grand Total</span><span class="mono">7,182.00 BDT</span></div>
+          <div class="form-group" style="margin-top: 1rem;">
+            <label for="customer-email">Customer Email (for Receipt)</label>
+            <input id="customer-email" type="email" value="buyer@example.com" />
+          </div>
+          <button class="btn btn-primary" style="width: 100%;" type="button" onclick="switchTab('alerts')">Confirm &amp; Generate Invoice</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: INVOICES & ALERTS -->
+    <section id="alerts" class="screen">
+      <div class="screen-header">
+        <div>
+          <h1>Invoices, Notifications &amp; Suppliers (FR-10 to FR-12)</h1>
+          <p class="subtitle">Persistent MongoDB audit log and automated low-stock alerts.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h2 style="margin-top: 0; font-size: 1.1rem;">Recent Invoices</h2>
+          <p class="mono" style="margin: 0.4rem 0;">INV-2026-0041 — 7,182.00 BDT — Paid (bKash)</p>
+          <p class="subtitle">Strategy: WholesaleBulkStrategy | Status: Confirmed</p>
+        </div>
+        <div class="card">
+          <h2 style="margin-top: 0; font-size: 1.1rem;">Low-Stock Alerts</h2>
+          <p style="margin: 0.4rem 0;"><span class="pill pill-warn">LOW_STOCK</span> <strong>SKU-102</strong> dropped to 6 units (reorder level: 10).</p>
+          <p class="subtitle">Email alert queued via NotificationService (Nodemailer).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function switchTab(tabId) {
+      document.querySelectorAll('.screen').forEach((el) => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach((btn) => btn.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      document.querySelector(`[data-tab="${tabId}"]`).classList.add('active');
+    }
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+  </script>
+</body>
+</html>
