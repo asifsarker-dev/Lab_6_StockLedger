@@ -152,7 +152,7 @@ def build_report():
 
     # 2. Design Patterns
     h1("2. Design Patterns & UML Architecture")
-    doc.add_paragraph("Three GoF design patterns across all three categories were applied (UML class diagram in docs/design-patterns.md):")
+    doc.add_paragraph("Three GoF design patterns across all three categories were applied (UML class diagram in docs/process-model-and-design-patterns.md):")
     add_table(
         ["Category & Pattern", "Problem Solved", "Alternative Rejected"],
         [

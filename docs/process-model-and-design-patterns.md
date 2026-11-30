@@ -1,13 +1,35 @@
-# Design Patterns & UML Architecture — StockLedger
+# Process Model & Design Patterns — StockLedger
 
 **Course:** CSE 3206 – Software Engineering Sessional  
-**Requirement:** At least 3 GoF Design Patterns from at least 2 categories, UML Class Diagram, Problem Solved, and Rejected Alternative for each.
-
-StockLedger applies **3 GoF Design Patterns spanning all 3 categories** (Structural, Behavioral, Creational):
+**Student:** Asif Sarker (Roll: 2203131)  
 
 ---
 
-## 1. Structural Pattern: **Facade (`CheckoutFacade`)**
+## Part A: Software Process Model & Sprint Summary
+
+### Selected Process Model: **Agile (Iterative Sprint-Based Scrum)**
+StockLedger was developed using an **Agile Iterative Sprint** process across six short sprints (Sprint 0 through Sprint 5). Each sprint delivered a working, tested vertical slice of the MERN application using Test-Driven Development (TDD), Git feature branching, and automated GitHub Actions CI checks.
+
+- **Why Agile Was Chosen:** Requirements and business rules (such as wholesale discount thresholds, tax exemptions, and supplier tracking) could be added or refined between sprints without reworking the whole architecture. Every sprint produced runnable, testable software early.
+- **Rejected Alternative (Waterfall):** Waterfall freezes all requirements upfront and delays integration and testing until the end of the project. That approach conflicts with iterative TDD, incremental Pull Requests, and early defect detection.
+
+### Sprint-by-Sprint Summary
+| Sprint | Focus & Branch | Key Deliverables |
+|---|---|---|
+| **Sprint 0** | `docs/requirements-and-prototype` | Repo setup, FR/NFR & User Stories, Process Model justification, UI wireframe (`prototype.html`). |
+| **Sprint 1** | `feature/auth-and-swagger` | GitHub Actions CI, Swagger/OpenAPI 3.0 (`/api-docs`), Auth & RBAC (`Admin`, `Manager`, `Cashier`) via TDD. |
+| **Sprint 2** | `feature/product-inventory`, `feature/billing-engine` | Product Catalog & Stock Guard, Strategy & Factory Method billing engine, PR review refactor & merge conflict resolution. |
+| **Sprint 3** | `feature/notifications`, `feature/checkout-facade`, `feature/suppliers` | `CheckoutFacade` (Basis-Path TDD), mocked Nodemailer notifications, and Suppliers module. |
+| **Sprint 4** | `feature/react-frontend` | React (Vite) UI for Login, Inventory, POS Billing, Invoices/Alerts, and Suppliers + CI frontend build job. |
+| **Sprint 5** | `test/selenium-and-report` | Selenium WebDriver Chrome E2E checkout test, Jest coverage audit (`82.44%`), Learning Log, and final Word report. |
+
+---
+
+## Part B: GoF Design Patterns & UML Architecture
+
+StockLedger applies **3 GoF Design Patterns spanning all 3 categories** (Structural, Behavioral, Creational):
+
+### 1. Structural Pattern: **Facade (`CheckoutFacade`)**
 
 - **Location:** `backend/src/patterns/facades/CheckoutFacade.js`
 - **Problem It Solves:**  
@@ -23,7 +45,7 @@ StockLedger applies **3 GoF Design Patterns spanning all 3 categories** (Structu
 
 ---
 
-## 2. Behavioral Pattern: **Strategy (`DiscountPricingStrategy`)**
+### 2. Behavioral Pattern: **Strategy (`DiscountPricingStrategy`)**
 
 - **Location:** `backend/src/patterns/strategies/`
   - `DiscountPricingStrategy.js` (base interface/contract)
@@ -32,13 +54,13 @@ StockLedger applies **3 GoF Design Patterns spanning all 3 categories** (Structu
   - `SeasonalPromoStrategy.js` (15% promotional discount, standard 5% VAT)
   - `TaxExemptStrategy.js` (0% discount, 0% VAT for tax-exempt goods)
 - **Problem It Solves:**  
-  Inventory & billing systems frequently introduce or adjust promotional discounts, bulk-tier rules, and tax exemptions. Embedding `if/else` or `switch` branches inside `BillingService` violates the Open/Closed Principle and grows brittle over time. Strategy encapsulates each pricing algorithm behind a uniform `calculateTotal(lineItems)` method so `BillingService` can swap strategies dynamically at runtime.
+  Inventory & billing systems frequently introduce or adjust promotional discounts, bulk-tier rules, and tax exemptions. Embedding `if/else` or `switch` branches inside `BillingService` violates the Open/Closed Principle and grows brittle over time. Strategy encapsulates each pricing algorithm behind a uniform `calculate(lineItems)` method so `BillingService` can swap strategies dynamically at runtime.
 - **Alternative Rejected:** **Template Method Pattern**  
   Template Method relies on class inheritance (`BillingService` subclasses overriding step hooks), which locks the pricing behavior at object-instantiation time and creates a rigid class hierarchy whenever discount and tax rules vary independently.
 
 ---
 
-## 3. Creational Pattern: **Factory Method (`PaymentProcessorFactory`)**
+### 3. Creational Pattern: **Factory Method (`PaymentProcessorFactory`)**
 
 - **Location:** `backend/src/patterns/factories/`
   - `PaymentProcessorFactory.js`
@@ -52,7 +74,7 @@ StockLedger applies **3 GoF Design Patterns spanning all 3 categories** (Structu
 
 ---
 
-## 4. UML Class Diagram
+### 4. UML Class Diagram
 
 ```mermaid
 classDiagram

@@ -49,6 +49,6 @@ cd frontend && npm install && npm run dev
 ```
 
 ## Documentation Index
-- [Requirements & Process Model](docs/requirements.md)
-- [Design Patterns & UML Class Diagram](docs/design-patterns.md)
+- [Requirements & User Stories](docs/requirements.md)
+- [Process Model, Sprints & Design Patterns (UML)](docs/process-model-and-design-patterns.md)
 - [Interactive UI Wireframe Prototype](docs/wireframes/prototype.html)
